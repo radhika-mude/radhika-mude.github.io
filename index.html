@@ -551,6 +551,128 @@
       transform: none;
     }
 
+    /* Cursor trail */
+    .trail-dot {
+      position: fixed;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9996;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.4s ease;
+    }
+
+    /* Hero scatter animation */
+    .hero-name .char {
+      display: inline-block;
+      opacity: 0;
+      animation: charLand 0.6s cubic-bezier(.22,1,.36,1) forwards;
+    }
+
+    @keyframes charLand {
+      0%   { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--tr)) scale(0.6); }
+      60%  { opacity: 1; transform: translate(0, 8px) rotate(2deg) scale(1.05); }
+      80%  { transform: translate(0, -4px) rotate(-1deg) scale(0.98); }
+      100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+    }
+
+    /* Flip skill cards */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .flip-card {
+      height: 110px;
+      perspective: 800px;
+      cursor: default;
+    }
+    .flip-inner {
+      width: 100%; height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(.4,0,.2,1);
+    }
+    .flip-card:hover .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+    }
+    .flip-front {
+      background: var(--surface);
+    }
+    .flip-front-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .flip-front-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text);
+      letter-spacing: 0.06em;
+      font-weight: 500;
+    }
+    .flip-front-status {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .flip-back {
+      background: var(--bg);
+      border-color: var(--accent3);
+      transform: rotateY(180deg);
+    }
+    .flip-back-text {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--accent3);
+      line-height: 1.6;
+      letter-spacing: 0.04em;
+    }
+    .flip-back-next {
+      font-size: 0.6rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Currently building indicator */
+    .building-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent3);
+      letter-spacing: 0.08em;
+      background: rgba(60, 240, 197, 0.06);
+      border: 1px solid rgba(60, 240, 197, 0.2);
+      padding: 0.4rem 0.9rem;
+      border-radius: 2px;
+      margin-bottom: 1rem;
+    }
+    .blink-cursor {
+      display: inline-block;
+      width: 7px; height: 13px;
+      background: var(--accent3);
+      border-radius: 1px;
+      animation: blink 1s step-end infinite;
+      vertical-align: middle;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
     /* Hamburger menu */
     .nav-hamburger {
       display: none;
@@ -778,21 +900,111 @@
     <div class="section-label">02 — Skills</div>
     <h2 class="section-title reveal">Stack & Learning</h2>
 
-    <div class="skills-strip reveal">
-      <span class="skill-tag hot">Python</span>
-      <span class="skill-tag hot">Finance AI</span>
-      <span class="skill-tag hot">AI Agents</span>
-      <span class="skill-tag">Git / GitHub</span>
-      <span class="skill-tag">Data Structures</span>
-      <span class="skill-tag">Machine Learning</span>
-      <span class="skill-tag">Financial NLP</span>
-      <span class="skill-tag">Algorithmic Trading</span>
-      <span class="skill-tag">Fraud Detection</span>
-      <span class="skill-tag">Risk Modeling</span>
-      <span class="skill-tag">FastAPI</span>
-      <span class="skill-tag">SQL</span>
-      <span class="skill-tag">Make.com</span>
-      <span class="skill-tag">No-Code Automation</span>
+    <div class="flip-grid reveal">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="flip-front-icon">🐍</div>
+            <div class="flip-front-label">Python</div>
+            <div class="flip-front-status">Active</div>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-text">Py4E Course 2 — Data Structures</div>
+            <div class="flip-back-next">→ Next: File I/O + APIs</div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="flip-front-icon">🤖</div>
+            <div class="flip-front-label">Finance AI</div>
+            <div class="flip-front-status">Exploring</div>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-text">Studying autonomous agents for financial workflows</div>
+            <div class="flip-back-next">→ Next: LangChain basics</div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="flip-front-icon">🔗</div>
+            <div class="flip-front-label">Git / GitHub</div>
+            <div class="flip-front-status">Daily habit</div>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-text">Daily commits, public repos, version control workflow</div>
+            <div class="flip-back-next">→ Next: Branching & PRs</div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="flip-front-icon">🧠</div>
+            <div class="flip-front-label">AI Agents</div>
+            <div class="flip-front-status">Year 2 target</div>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-text">Autonomous agent architecture, tool use, memory systems</div>
+            <div class="flip-back-next">→ Next: ReAct pattern</div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="flip-front-icon">📊</div>
+            <div class="flip-front-label">Data Structures</div>
+            <div class="flip-front-status">In progress</div>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-text">Lists, dicts, trees — building the DSA foundation</div>
+            <div class="flip-back-next">→ Next: NeetCode 150</div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="flip-front-icon">⚡</div>
+            <div class="flip-front-label">Automation</div>
+            <div class="flip-front-status">Freelancing</div>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-text">Make.com workflows, Gmail → Sheets, no-code pipelines</div>
+            <div class="flip-back-next">→ Next: Python scripts</div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="flip-front-icon">💹</div>
+            <div class="flip-front-label">Fin. NLP</div>
+            <div class="flip-front-status">Year 3 target</div>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-text">Sentiment analysis on earnings calls, financial news NLP</div>
+            <div class="flip-back-next">→ Next: HuggingFace</div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="flip-front-icon">🗄️</div>
+            <div class="flip-front-label">SQL + FastAPI</div>
+            <div class="flip-front-status">Year 1 target</div>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-text">Databases + building APIs for AI-powered apps</div>
+            <div class="flip-back-next">→ Next: Semester 1</div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="learning-bar-wrap reveal">
@@ -870,7 +1082,8 @@
 
       <div class="project-card" style="--accent: var(--accent2); opacity: 0.6;">
         <div class="project-num">005</div>
-        <div class="project-title">Finance AI Agent ↗ Coming Soon</div>
+        <div class="building-indicator"><span class="blink-cursor"></span> Currently Building</div>
+        <div class="project-title">Finance AI Agent</div>
         <div class="project-desc">An autonomous agent for financial data analysis — pulling market data, running basic signals, and generating plain-English summaries. In progress.</div>
         <div class="project-tags">
           <span class="project-tag">Python</span>
@@ -940,48 +1153,115 @@
       mobileMenu.classList.remove('open');
     }
 
-    // Cursor
+    // ── Hero letter animation — drop & settle ──
+    const heroName = document.querySelector('.hero-name');
+
+    function wrapChars(node) {
+      if (node.nodeType === 3) {
+        const text = node.textContent;
+        const frag = document.createDocumentFragment();
+        [...text].forEach(ch => {
+          if (ch.trim() === '') {
+            frag.appendChild(document.createTextNode(ch));
+          } else {
+            const span = document.createElement('span');
+            span.className = 'char';
+            const delay = (Math.random() * 0.5).toFixed(2);
+            const ty = -(Math.random() * 300 + 100);
+            const tx = (Math.random() - 0.5) * 80;
+            const tr = (Math.random() - 0.5) * 40;
+            span.style.cssText = `--tx:${tx}px;--ty:${ty}px;--tr:${tr}deg;animation-delay:${delay}s`;
+            span.textContent = ch;
+            frag.appendChild(span);
+          }
+        });
+        node.parentNode.replaceChild(frag, node);
+      } else if (node.nodeType === 1 && node.nodeName !== 'SPAN') {
+        [...node.childNodes].forEach(wrapChars);
+      }
+    }
+    wrapChars(heroName);
+
+    // ── Cursor trail ──
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    const trailColors = ['#ff5c35','#ffc93c','#3cf0c5','#ff8c69'];
+    const trails = [];
+    const TRAIL_COUNT = 18;
+
+    if (!isMobile) {
+      for (let i = 0; i < TRAIL_COUNT; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'trail-dot';
+        document.body.appendChild(dot);
+        trails.push({ el: dot, x: 0, y: 0 });
+      }
+    }
+
+    let mouseX = 0, mouseY = 0;
+    let rx = 0, ry = 0;
+
     const cursor = document.getElementById('cursor');
     const ring = document.getElementById('cursorRing');
-    let mx = 0, my = 0, rx = 0, ry = 0;
 
     document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (cursor) cursor.style.transform = `translate(${mouseX - 6}px, ${mouseY - 6}px)`;
     });
 
-    function animateRing() {
-      rx += (mx - rx) * 0.12;
-      ry += (my - ry) * 0.12;
-      ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
-      requestAnimationFrame(animateRing);
+    function animateCursor() {
+      rx += (mouseX - rx) * 0.12;
+      ry += (mouseY - ry) * 0.12;
+      if (ring) ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+
+      // Trail: each dot follows the one before it
+      if (trails.length) {
+        for (let i = trails.length - 1; i > 0; i--) {
+          trails[i].x += (trails[i-1].x - trails[i].x) * 0.35;
+          trails[i].y += (trails[i-1].y - trails[i].y) * 0.35;
+        }
+        trails[0].x += (mouseX - trails[0].x) * 0.45;
+        trails[0].y += (mouseY - trails[0].y) * 0.45;
+
+        trails.forEach((t, i) => {
+          const progress = 1 - i / TRAIL_COUNT;
+          const size = Math.max(2, 8 * progress);
+          const color = trailColors[i % trailColors.length];
+          const opacity = progress * 0.7;
+          t.el.style.cssText = `
+            left:${t.x}px; top:${t.y}px;
+            width:${size}px; height:${size}px;
+            background:${color};
+            opacity:${opacity};
+            box-shadow: 0 0 ${size * 2}px ${color};
+          `;
+        });
+      }
+
+      requestAnimationFrame(animateCursor);
     }
-    animateRing();
+    animateCursor();
 
     document.querySelectorAll('a, button').forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        cursor.style.transform += ' scale(2)';
-        ring.style.opacity = '0.15';
-      });
-      el.addEventListener('mouseleave', () => {
-        ring.style.opacity = '0.5';
-      });
+      el.addEventListener('mouseenter', () => ring && (ring.style.opacity = '0.15'));
+      el.addEventListener('mouseleave', () => ring && (ring.style.opacity = '0.5'));
     });
 
-    // Scroll reveal
+    // ── Scroll reveal ──
     const reveals = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (e.isIntersecting) {
           e.target.classList.add('visible');
-          // stagger children
-          e.target.querySelectorAll('.project-card, .timeline-item, .bar-item').forEach((child, i) => {
-            child.style.transitionDelay = `${i * 0.08}s`;
-            child.style.opacity = child.classList.contains('timeline-item') ? (child.classList.contains('active') ? '1' : '0.5') : '';
+          e.target.querySelectorAll('.project-card, .timeline-item, .bar-item, .flip-card').forEach((child, i) => {
+            child.style.transitionDelay = `${i * 0.07}s`;
+            if (child.classList.contains('timeline-item')) {
+              child.style.opacity = child.classList.contains('active') ? '1' : '0.5';
+            }
           });
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
     reveals.forEach(el => observer.observe(el));
   </script>
 </body>
