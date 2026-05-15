@@ -551,15 +551,106 @@
       transform: none;
     }
 
+    /* Hamburger menu */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px; height: 1.5px;
+      background: var(--text);
+      transition: all 0.3s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 57px; left: 0; right: 0;
+      background: rgba(10,10,10,0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem;
+      z-index: 99;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--text); }
+
+    /* Tablet */
+    @media (max-width: 1024px) {
+      .projects-grid { grid-template-columns: repeat(2, 1fr) !important; }
+      #hero { padding: 0 2rem 3.5rem; }
+      section { padding: 5rem 2rem; }
+      nav { padding: 1.2rem 2rem; }
+    }
+
+    /* Mobile */
     @media (max-width: 768px) {
+      body { cursor: auto; }
+      .cursor, .cursor-ring { display: none; }
+
       nav { padding: 1rem 1.5rem; }
       .nav-links { display: none; }
-      #hero { padding: 0 1.5rem 3rem; }
-      .hero-bottom { flex-direction: column; align-items: flex-start; }
-      section { padding: 4rem 1.5rem; }
+      .nav-hamburger { display: flex; }
+
+      #hero {
+        padding: 6rem 1.5rem 3rem;
+        min-height: 100svh;
+      }
+      .hero-bg-text { font-size: clamp(5rem, 22vw, 8rem); }
+      .hero-name { font-size: clamp(3rem, 13vw, 5rem); margin-bottom: 1.5rem; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .hero-desc { font-size: 0.82rem; max-width: 100%; }
+      .hero-cta { flex-direction: row; flex-wrap: wrap; gap: 0.75rem; }
+      .btn { padding: 0.75rem 1.4rem; font-size: 0.72rem; }
+
+      section { padding: 3.5rem 1.5rem; }
+      .section-title { font-size: clamp(1.8rem, 8vw, 2.5rem); margin-bottom: 2rem; }
+
       #about .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat-num { font-size: 2.2rem; }
+
+      .projects-grid { grid-template-columns: 1fr !important; }
+      .project-card { padding: 1.5rem; }
+
+      .timeline { padding-left: 1.5rem; }
+      .timeline-item { padding-left: 1.5rem; }
+
+      #contact { padding: 5rem 1.5rem; }
+      .contact-email { font-size: clamp(1.1rem, 5vw, 1.8rem); word-break: break-all; }
+
       .scroll-indicator { display: none; }
-      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.2rem 1.5rem; }
+    }
+
+    /* Small phones */
+    @media (max-width: 380px) {
+      .hero-name { font-size: clamp(2.5rem, 12vw, 3.5rem); }
+      .stats-grid { grid-template-columns: 1fr; }
+      .hero-cta { flex-direction: column; width: 100%; }
+      .btn { width: 100%; justify-content: center; }
     }
   </style>
 </head>
@@ -578,7 +669,17 @@
       <li><a href="#roadmap">Roadmap</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#skills" onclick="closeMenu()">Skills</a>
+    <a href="#projects" onclick="closeMenu()">Projects</a>
+    <a href="#roadmap" onclick="closeMenu()">Roadmap</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+  </div>
 
   <!-- Hero -->
   <section id="hero">
@@ -817,7 +918,7 @@
     <a href="mailto:radhikamudemain@gmail.com" class="contact-email reveal">radhikamudemain@gmail.com</a>
     <div class="contact-links reveal">
       <a href="https://github.com/radhika-mude" target="_blank" class="contact-link">GitHub ↗</a>
-      <a href="https://linkedin.com/in/radhika-mude" target="_blank" class="contact-link">LinkedIn ↗</a>
+      <a href="https://linkedin.com/in/radhikamude" target="_blank" class="contact-link">LinkedIn ↗</a>
     </div>
   </section>
 
@@ -827,6 +928,18 @@
   </footer>
 
   <script>
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    function closeMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    }
+
     // Cursor
     const cursor = document.getElementById('cursor');
     const ring = document.getElementById('cursorRing');
