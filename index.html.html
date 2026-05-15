@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Radhika Mude — Finance AI Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --border: #1e1e1e;
+      --text: #f0ede6;
+      --muted: #6b6762;
+      --accent1: #ff5c35;
+      --accent2: #ffc93c;
+      --accent3: #3cf0c5;
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-display);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--accent1);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease, background 0.2s ease;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1px solid var(--accent1);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.35s cubic-bezier(.25,.46,.45,.94), opacity 0.2s;
+      opacity: 0.5;
+    }
+
+    /* Noise overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9997;
+      opacity: 0.4;
+    }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem 3rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+    }
+    .nav-logo {
+      font-size: 1rem; font-weight: 800; letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent1); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(8rem, 18vw, 22rem);
+      font-weight: 800;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.04);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent3);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-name {
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero-name .line2 { color: var(--accent1); }
+
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-desc {
+      max-width: 420px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .hero-desc strong { color: var(--text); font-weight: 400; }
+
+    .hero-cta {
+      display: flex; gap: 1rem; align-items: center; flex-shrink: 0;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 1.8rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+    .btn-primary {
+      background: var(--accent1);
+      color: #0a0a0a;
+    }
+    .btn-primary:hover { background: #ff7a5c; transform: translateY(-2px); }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .btn-ghost:hover { border-color: var(--text); color: var(--text); transform: translateY(-2px); }
+
+    .scroll-indicator {
+      position: absolute;
+      right: 3rem; top: 50%;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 1rem;
+      opacity: 0;
+      animation: fadeUp 1s 1s forwards;
+    }
+    .scroll-indicator::after {
+      content: '';
+      display: block;
+      width: 1px; height: 60px;
+      background: linear-gradient(to bottom, var(--muted), transparent);
+    }
+
+    /* Section base */
+    section {
+      padding: 6rem 3rem;
+      border-top: 1px solid var(--border);
+    }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 3rem;
+    }
+
+    /* About */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+    .about-text strong { color: var(--text); font-weight: 400; }
+    .about-text p + p { margin-top: 1.2rem; }
+
+    .stats-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .stat {
+      background: var(--surface);
+      padding: 2rem;
+    }
+    .stat-num {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--accent1);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* Skills */
+    #skills .skills-strip {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-bottom: 3rem;
+    }
+    .skill-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      transition: all 0.2s;
+      border-radius: 2px;
+    }
+    .skill-tag:hover { border-color: var(--accent3); color: var(--accent3); }
+    .skill-tag.hot { border-color: var(--accent1); color: var(--accent1); }
+
+    .learning-bar-wrap { margin-top: 2rem; }
+    .learning-bar-wrap h3 {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 1.5rem;
+    }
+    .bar-item { margin-bottom: 1.2rem; }
+    .bar-label {
+      display: flex; justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .bar-label span:last-child { color: var(--accent2); }
+    .bar-track {
+      height: 2px;
+      background: var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .bar-fill {
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      border-radius: 2px;
+      animation: fillBar 1.2s cubic-bezier(.25,.46,.45,.94) forwards;
+      transform-origin: left;
+    }
+    @keyframes fillBar { from { width: 0 } }
+
+    /* Projects */
+    #projects .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .project-card {
+      background: var(--surface);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 0;
+      background: var(--accent);
+      transition: height 0.3s;
+    }
+    .project-card:hover { background: #161616; }
+    .project-card:hover::before { height: 100%; }
+
+    .project-num {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+    }
+    .project-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .project-desc {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    .project-tags {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 0.25rem 0.6rem;
+      background: var(--border);
+      color: var(--muted);
+      border-radius: 2px;
+      letter-spacing: 0.06em;
+    }
+    .project-link {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent3);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: gap 0.2s;
+    }
+    .project-link:hover { gap: 0.8rem; }
+
+    /* Timeline */
+    #roadmap .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 1px; height: 100%;
+      background: var(--border);
+    }
+    .timeline-item {
+      position: relative;
+      padding-bottom: 3rem;
+      padding-left: 2rem;
+      opacity: 0.5;
+      transition: opacity 0.3s;
+    }
+    .timeline-item.active { opacity: 1; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 0.3rem;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .timeline-item.active::before {
+      background: var(--accent1);
+      border-color: var(--accent1);
+      box-shadow: 0 0 12px var(--accent1);
+    }
+    .timeline-period {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent2);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .timeline-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .timeline-body {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* Contact */
+    #contact {
+      text-align: center;
+      padding: 8rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #contact::before {
+      content: 'HELLO';
+      position: absolute;
+      font-size: clamp(6rem, 20vw, 18rem);
+      font-weight: 800;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.03);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      letter-spacing: -0.04em;
+    }
+    .contact-email {
+      font-size: clamp(1.5rem, 4vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-block;
+      margin: 2rem 0;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .contact-email:hover { color: var(--accent1); }
+    .contact-links {
+      display: flex; justify-content: center; gap: 2rem;
+      margin-top: 2rem;
+    }
+    .contact-link {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--text); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    footer span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* Marquee */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+      background: var(--surface);
+    }
+    .marquee-track {
+      display: flex; gap: 3rem;
+      animation: marquee 20s linear infinite;
+      width: max-content;
+    }
+    .marquee-item {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      white-space: nowrap;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .marquee-item::after {
+      content: '✦';
+      color: var(--accent1);
+      font-size: 0.5rem;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0) }
+      to { transform: translateX(-50%) }
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #hero { padding: 0 1.5rem 3rem; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; }
+      section { padding: 4rem 1.5rem; }
+      #about .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .scroll-indicator { display: none; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Nav -->
+  <nav>
+    <a href="#hero" class="nav-logo">RM<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-bg-text">FINAI</div>
+    <div class="scroll-indicator">Scroll</div>
+
+    <div class="hero-tag">→ Finance AI + Agents Engineer</div>
+    <h1 class="hero-name">
+      Radhika<br>
+      <span class="line2">Mude.</span>
+    </h1>
+    <div class="hero-bottom">
+      <p class="hero-desc">
+        Building <strong>autonomous AI agents</strong> for financial workflows —
+        algorithmic trading, fraud detection, risk modeling, and financial NLP.
+        <br><br>
+        CSE with AI @ Bennett University '29 · Currently in pre-college build mode.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Work →</a>
+        <a href="https://github.com/radhika-mude" target="_blank" class="btn btn-ghost">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Finance AI</span>
+      <span class="marquee-item">Autonomous Agents</span>
+      <span class="marquee-item">Python</span>
+      <span class="marquee-item">Algorithmic Trading</span>
+      <span class="marquee-item">Fraud Detection</span>
+      <span class="marquee-item">Financial NLP</span>
+      <span class="marquee-item">Risk Modeling</span>
+      <span class="marquee-item">Machine Learning</span>
+      <span class="marquee-item">Remote Engineering</span>
+      <span class="marquee-item">Finance AI</span>
+      <span class="marquee-item">Autonomous Agents</span>
+      <span class="marquee-item">Python</span>
+      <span class="marquee-item">Algorithmic Trading</span>
+      <span class="marquee-item">Fraud Detection</span>
+      <span class="marquee-item">Financial NLP</span>
+      <span class="marquee-item">Risk Modeling</span>
+      <span class="marquee-item">Machine Learning</span>
+      <span class="marquee-item">Remote Engineering</span>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <div class="section-label">01 — About</div>
+    <h2 class="section-title reveal">Who I Am</h2>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>
+          I'm a 19-year-old engineer in the making, obsessed with the intersection of
+          <strong>AI and financial systems</strong>. My goal is to build the kind of
+          autonomous agents that actually change how finance works — not just demos, but
+          production-grade systems.
+        </p>
+        <p>
+          I'm joining <strong>Bennett University</strong> for CSE with AI in August 2026,
+          but I'm not waiting for college to start. I'm in full pre-college build mode —
+          shipping projects, learning in public, and building a portfolio worth showing.
+        </p>
+        <p>
+          Long-term? A remote engineering role at a US/EU startup, and eventually my own
+          <strong>AI agency</strong> specializing in financial automation. I'm drawn to
+          location independence and building something that's genuinely mine.
+        </p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Projects Shipped</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">'29</div>
+          <div class="stat-label">Graduating Year</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">1</div>
+          <div class="stat-label">Niche. Finance AI.</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Building in Public</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="section-label">02 — Skills</div>
+    <h2 class="section-title reveal">Stack & Learning</h2>
+
+    <div class="skills-strip reveal">
+      <span class="skill-tag hot">Python</span>
+      <span class="skill-tag hot">Finance AI</span>
+      <span class="skill-tag hot">AI Agents</span>
+      <span class="skill-tag">Git / GitHub</span>
+      <span class="skill-tag">Data Structures</span>
+      <span class="skill-tag">Machine Learning</span>
+      <span class="skill-tag">Financial NLP</span>
+      <span class="skill-tag">Algorithmic Trading</span>
+      <span class="skill-tag">Fraud Detection</span>
+      <span class="skill-tag">Risk Modeling</span>
+      <span class="skill-tag">FastAPI</span>
+      <span class="skill-tag">SQL</span>
+      <span class="skill-tag">Make.com</span>
+      <span class="skill-tag">No-Code Automation</span>
+    </div>
+
+    <div class="learning-bar-wrap reveal">
+      <h3>→ Current Learning Progress</h3>
+      <div class="bar-item">
+        <div class="bar-label"><span>Python (Py4E — Course 2)</span><span>Active</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span>Data Structures</span><span>In Progress</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span>Finance AI Fundamentals</span><span>Exploring</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span>ML / AI (Self-study)</span><span>Year 2 Target</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:15%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="section-label">03 — Projects</div>
+    <h2 class="section-title reveal">What I've Built</h2>
+
+    <div class="projects-grid reveal">
+      <div class="project-card" style="--accent: var(--accent1)">
+        <div class="project-num">001</div>
+        <div class="project-title">Python Calculator</div>
+        <div class="project-desc">A clean CLI calculator handling arithmetic operations with input validation and error handling. My first real Python project — shipped, documented, and pushed to GitHub.</div>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">CLI</span>
+        </div>
+        <a href="https://github.com/radhika-mude" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+
+      <div class="project-card" style="--accent: var(--accent2)">
+        <div class="project-num">002</div>
+        <div class="project-title">Grade Calculator</div>
+        <div class="project-desc">Calculates weighted grades across multiple subjects. Introduced me to loops, conditionals, and thinking about user experience in the terminal.</div>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">Logic</span>
+        </div>
+        <a href="https://github.com/radhika-mude" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+
+      <div class="project-card" style="--accent: var(--accent3)">
+        <div class="project-num">003</div>
+        <div class="project-title">Number Guessing Game</div>
+        <div class="project-desc">Interactive game with difficulty levels, attempt tracking, and replay logic. First time I built something that actually felt fun to use.</div>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">Random</span>
+          <span class="project-tag">Game Logic</span>
+        </div>
+        <a href="https://github.com/radhika-mude" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+
+      <div class="project-card" style="--accent: var(--accent1)">
+        <div class="project-num">004</div>
+        <div class="project-title">Gmail → Sheets Automation</div>
+        <div class="project-desc">No-code automation using Make.com that logs incoming Gmail messages to Google Sheets in real time. Built as a lead capture system for online coaches.</div>
+        <div class="project-tags">
+          <span class="project-tag">Make.com</span>
+          <span class="project-tag">Automation</span>
+          <span class="project-tag">No-Code</span>
+        </div>
+        <a href="https://github.com/radhika-mude" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+
+      <div class="project-card" style="--accent: var(--accent2); opacity: 0.6;">
+        <div class="project-num">005</div>
+        <div class="project-title">Finance AI Agent ↗ Coming Soon</div>
+        <div class="project-desc">An autonomous agent for financial data analysis — pulling market data, running basic signals, and generating plain-English summaries. In progress.</div>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">Finance AI</span>
+          <span class="project-tag">Agents</span>
+        </div>
+        <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase;">In Progress</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap -->
+  <section id="roadmap">
+    <div class="section-label">04 — Roadmap</div>
+    <h2 class="section-title reveal">Where I'm Headed</h2>
+
+    <div class="timeline reveal">
+      <div class="timeline-item active">
+        <div class="timeline-period">Now — Aug 2026</div>
+        <div class="timeline-title">Pre-College Build Mode</div>
+        <div class="timeline-body">Python mastery, daily GitHub commits, early Finance AI projects, LinkedIn #BuildingInPublic presence, no-code automation freelancing.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Year 1–2 · 2026–2028</div>
+        <div class="timeline-title">Foundations + First Freelance Income</div>
+        <div class="timeline-body">DSA via NeetCode 150, SQL + FastAPI, smart electives (NLP, Time Series, Financial Accounting), Upwork Python automation projects.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Year 2–3 · 2028–2029</div>
+        <div class="timeline-title">Finance AI Specialization</div>
+        <div class="timeline-body">Deep ML + RL, agentic systems, financial NLP projects, open source contributions, first internship targeting US/EU startups.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Year 4 + Beyond</div>
+        <div class="timeline-title">Remote Engineer + Agency</div>
+        <div class="timeline-body">Full-time remote role at a US/EU startup in Finance AI. Parallel track: AI automation agency for financial workflows. Location independence.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="section-label reveal">05 — Contact</div>
+    <h2 class="section-title reveal">Let's Talk</h2>
+    <a href="mailto:radhikamudemain@gmail.com" class="contact-email reveal">radhikamudemain@gmail.com</a>
+    <div class="contact-links reveal">
+      <a href="https://github.com/radhika-mude" target="_blank" class="contact-link">GitHub ↗</a>
+      <a href="https://linkedin.com/in/radhika-mude" target="_blank" class="contact-link">LinkedIn ↗</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Radhika Mude</span>
+    <span>Built with intent. Hosted on GitHub Pages.</span>
+  </footer>
+
+  <script>
+    // Cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+    });
+
+    function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform += ' scale(2)';
+        ring.style.opacity = '0.15';
+      });
+      el.addEventListener('mouseleave', () => {
+        ring.style.opacity = '0.5';
+      });
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          // stagger children
+          e.target.querySelectorAll('.project-card, .timeline-item, .bar-item').forEach((child, i) => {
+            child.style.transitionDelay = `${i * 0.08}s`;
+            child.style.opacity = child.classList.contains('timeline-item') ? (child.classList.contains('active') ? '1' : '0.5') : '';
+          });
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
